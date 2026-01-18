@@ -1,19 +1,21 @@
-import Link from "next/link"
-import { createClient } from "@supabase/supabase-js"
+export const dynamic = "force-dynamic";
+
+import Link from "next/link";
+import { createClient } from "@supabase/supabase-js";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-)
+);
 
 export default async function PostsPage() {
   const { data: posts, error } = await supabase
     .from("posts")
     .select("*")
-    .order("created_at", { ascending: false })
+    .order("id", { ascending: false }); // ✅ DIGANTI KE ID
 
   if (error) {
-    return <p className="text-red-500">Gagal load data</p>
+    return <p className="text-red-500">Gagal load data</p>;
   }
 
   return (
@@ -46,5 +48,5 @@ export default async function PostsPage() {
         ))}
       </div>
     </div>
-  )
+  );
 }
